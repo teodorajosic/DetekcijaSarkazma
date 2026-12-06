@@ -54,7 +54,7 @@ python src/predict.py --checkpoint checkpoints/roberta.pt \
 Podrazumevani hiperparametri: 4 epohe, batch 32, AdamW sa learning rate-om 2e-5 (linearni warmup tokom
 prvih 10% koraka, pa linearno opadanje), dropout 0.1 i early stopping sa patience 2.
 U radu su korišćeni 6 epoha, learning rate 3e-5 i dropout 0.5, ali se model tada preučavao već posle druge epohe.
-Maksimalna dužina je 256 tokena, jer 99% parova (komentar, kontekst) ima manje od 225 tokena.
+Maksimalna dužina je 256 tokena, jer 99% parova (komentar, kontekst) ima manje od oko 250 tokena.
 Svi parametri se mogu promeniti, a spisak je u `python src/train.py --help`.
 Za brzu proveru da sve radi pokreni `--limit 200 --epochs 1`.
 
