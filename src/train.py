@@ -8,6 +8,7 @@ Primer:
 
 import argparse
 import os
+import sys
 import time
 
 import numpy as np
@@ -154,4 +155,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # Ispisuj svaki red odmah, i kad se izlaz salje kroz "| tee" (npr. na Colabu).
+    sys.stdout.reconfigure(line_buffering=True)
     main()

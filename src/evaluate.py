@@ -5,6 +5,7 @@ Primer:
 """
 
 import argparse
+import sys
 
 import torch
 import torch.nn as nn
@@ -61,4 +62,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # Ispisuj svaki red odmah, i kad se izlaz salje kroz "| tee" (npr. na Colabu).
+    sys.stdout.reconfigure(line_buffering=True)
     main()
