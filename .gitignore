@@ -6,3 +6,4 @@ venv/
 checkpoints/
 *.pt
 *.h5
+Detekcija sarkazma uz pomoć konteksta korišćenjem BERT modela.docx
