@@ -63,6 +63,13 @@ Za brže eksperimente na manjem delu baze koristi `--limit`, na primer `--limit 
 
 ## Rezultati
 
+Tačnost na test skupu očišćene baze (25 144 primera), 2 epohe, ostala podešavanja podrazumevana:
+
+| Model | Sa kontekstom | Bez konteksta |
+|---|---|---|
+| RoBERTa, mean pooling | 78,0% (F1 0,780) | |
+| BERT, `[CLS]` | | |
+
 Tačnost starih modela na test skupu (pre čišćenja baze):
 
 | Model | Ulaz | Baza | Tačnost | F1 (macro) |
