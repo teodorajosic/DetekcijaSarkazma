@@ -48,11 +48,15 @@ def parse_args():
 def amp_dtype(device):
     """Tip za mixed precision na GPU-u (oko 2x brze), ili None na CPU-u.
 
-    Noviji GPU-ovi podrzavaju bfloat16, a stariji (npr. T4 na Colabu) samo float16.
+    bfloat16 hardverski podrzavaju tek GPU-ovi od Ampere generacije (A100, L4...).
+    Stariji, kao T4 na Colabu, bfloat16 samo emuliraju, sto je jako sporo,
+    pa se na njima koristi float16. Zato se ne koristi is_bf16_supported(),
+    jer ona racuna i emulaciju.
     """
     if device.type != "cuda":
         return None
-    return torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    major, _ = torch.cuda.get_device_capability(device)
+    return torch.bfloat16 if major >= 8 else torch.float16
 
 
 def run_epoch(model, loader, criterion, device, optimizer=None, scheduler=None, scaler=None):
