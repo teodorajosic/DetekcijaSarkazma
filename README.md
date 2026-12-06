@@ -1,4 +1,4 @@
-# Detekcija sarkazma uz pomoć konteksta
+# Detekcija sarkazma uz pomoć konteksta korišćenjem BERT i RoBERTa modela
 
 Projekat poredi transformer modele za prepoznavanje sarkazma u Reddit komentarima.
 Model ne gleda samo komentar, nego i komentar na koji je on odgovor (roditeljski komentar), jer se sarkazam često vidi tek iz konteksta.
