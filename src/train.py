@@ -1,11 +1,3 @@
-"""Treniranje klasifikatora sarkazma.
-
-Primer:
-    python src/train.py --model roberta
-    python src/train.py --model bert --epochs 6 --batch-size 32
-    python src/train.py --model roberta --no-context   # bez roditeljskog komentara
-"""
-
 import argparse
 import os
 import sys
@@ -46,13 +38,6 @@ def parse_args():
 
 
 def amp_dtype(device):
-    """Tip za mixed precision na GPU-u (oko 2x brze), ili None na CPU-u.
-
-    bfloat16 hardverski podrzavaju tek GPU-ovi od Ampere generacije (A100, L4...).
-    Stariji, kao T4 na Colabu, bfloat16 samo emuliraju, sto je jako sporo,
-    pa se na njima koristi float16. Zato se ne koristi is_bf16_supported(),
-    jer ona racuna i emulaciju.
-    """
     if device.type != "cuda":
         return None
     major, _ = torch.cuda.get_device_capability(device)
@@ -60,10 +45,6 @@ def amp_dtype(device):
 
 
 def run_epoch(model, loader, criterion, device, optimizer=None, scheduler=None, scaler=None):
-    """Jedna epoha treninga (ako je dat optimizer) ili evaluacije.
-
-    Vraca (prosecan loss, tacnost, predikcije, prave labele).
-    """
     training = optimizer is not None
     model.train(training)
     dtype = amp_dtype(device)
@@ -77,7 +58,6 @@ def run_epoch(model, loader, criterion, device, optimizer=None, scheduler=None, 
             loss = criterion(logits.float(), y)
 
         if training:
-            # GradScaler sprecava da mali gradijenti u float16 postanu nula.
             optimizer.zero_grad()
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
@@ -159,6 +139,5 @@ def main():
 
 
 if __name__ == "__main__":
-    # Ispisuj svaki red odmah, i kad se izlaz salje kroz "| tee" (npr. na Colabu).
     sys.stdout.reconfigure(line_buffering=True)
     main()

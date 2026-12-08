@@ -1,10 +1,3 @@
-"""Predikcija za jedan komentar uz njegov kontekst.
-
-Primer:
-    python src/predict.py --checkpoint checkpoints/roberta.pt \
-        --comment "Oh great, another Monday." --parent "Back to work tomorrow!"
-"""
-
 import argparse
 
 import torch

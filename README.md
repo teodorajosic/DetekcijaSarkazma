@@ -68,7 +68,7 @@ Tačnost na test skupu očišćene baze (25 144 primera), 2 epohe, ostala podeš
 | Model | Sa kontekstom | Bez konteksta |
 |---|---|---|
 | RoBERTa, mean pooling | 78,0% (F1 0,780) | 76,8% (F1 0,768) |
-| BERT, `[CLS]` | | |
+| BERT, `[CLS]` | 76,5% (F1 0,764) | 75,6% (F1 0,756) |
 
 Tačnost starih modela na test skupu (pre čišćenja baze):
 

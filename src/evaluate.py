@@ -1,9 +1,3 @@
-"""Evaluacija sacuvanog modela na test skupu.
-
-Primer:
-    python src/evaluate.py --checkpoint checkpoints/roberta.pt
-"""
-
 import argparse
 import sys
 
@@ -18,13 +12,6 @@ from train import run_epoch
 
 
 def load_checkpoint(path, device, preset=None):
-    """Ucitava model iz checkpoint-a. Vraca (model, tokenizer, podesavanja).
-
-    Podrzava i stare fajlove koji sadrze samo state_dict (tada mora da se
-    navede --model jer se iz fajla ne vidi koji je model u pitanju). Stari
-    modeli su trenirani na neociscenoj bazi, pa se za njih ne radi ciscenje,
-    da bi test skup bio isti kao tada.
-    """
     ckpt = torch.load(path, map_location=device)
     if "state_dict" in ckpt:
         state_dict = ckpt.pop("state_dict")
@@ -62,6 +49,5 @@ def main():
 
 
 if __name__ == "__main__":
-    # Ispisuj svaki red odmah, i kad se izlaz salje kroz "| tee" (npr. na Colabu).
     sys.stdout.reconfigure(line_buffering=True)
     main()

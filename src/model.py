@@ -1,5 +1,3 @@
-"""Klasifikator sarkazma: transformer enkoder + dropout + linearni sloj."""
-
 import random
 
 import numpy as np
@@ -7,13 +5,9 @@ import torch
 import torch.nn as nn
 from transformers import AutoModel
 
-# Prve dve konfiguracije su one koje se porede u radu.
 PRESETS = {
-    # RoBERTa: prosek svih tokena (mean pooling), bez token type ID-ova.
     "roberta": {"model_name": "roberta-base", "pooling": "mean"},
-    # BERT: pooler izlaz [CLS] tokena, token type ID-ovi razdvajaju komentar i kontekst.
     "bert": {"model_name": "bert-base-uncased", "pooling": "cls"},
-    # Jaci modeli za poredjenje (traze vise GPU memorije, pogotovo roberta-large).
     "roberta-large": {"model_name": "roberta-large", "pooling": "mean"},
     "deberta": {"model_name": "microsoft/deberta-v3-base", "pooling": "mean"},
 }
@@ -46,7 +40,6 @@ class SarcasmClassifier(nn.Module):
 
 
 def model_inputs(batch, device):
-    """Iz batch-a izdvaja ulaze za model (bez labela) i prebacuje ih na uredjaj."""
     keys = ("input_ids", "attention_mask", "token_type_ids")
     return {k: batch[k].to(device) for k in keys if k in batch}
 
@@ -56,7 +49,6 @@ def get_device():
 
 
 def set_seed(seed):
-    """Isti seed daje iste rezultate pri ponovljenom pokretanju."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)

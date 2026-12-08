@@ -1,5 +1,3 @@
-"""Ucitavanje baze, podela na trening/validaciju/test i pravljenje DataLoader-a."""
-
 import pandas as pd
 import torch
 from sklearn.model_selection import train_test_split
@@ -8,14 +6,10 @@ from torch.utils.data import DataLoader, Dataset
 RANDOM_STATE = 2018
 
 
-# Komentari tipa "You forgot the /s": scraper je video "/s" i oznacio ih kao
-# sarkasticne, a onda je "/s" izbacen iz teksta. Ostaje samo "You forgot the"
-# sa labelom 1, sto je greska u bazi, a ne sarkazam.
 FORGOT_S = r"\bforgot\W+(?:the|your|to add the|an?)\W*$"
 
 
 def clean_data(df):
-    """Izbacuje prazne komentare, duplikate i artefakte "/s" markera."""
     n = len(df)
     df = df.copy()
     df["comment"] = df["comment"].fillna("").astype(str).str.strip()
@@ -28,7 +22,6 @@ def clean_data(df):
 
 
 def load_data(csv_path, clean=True):
-    """Vraca (komentari, roditeljski komentari, labele) iz CSV baze."""
     df = pd.read_csv(csv_path)
     if clean:
         df = clean_data(df)
@@ -39,7 +32,6 @@ def load_data(csv_path, clean=True):
 
 
 def split_data(comments, parents, labels):
-    """Stratifikovana podela 80% trening / 10% validacija / 10% test."""
     tr_c, tmp_c, tr_p, tmp_p, tr_y, tmp_y = train_test_split(
         comments, parents, labels,
         test_size=0.2, random_state=RANDOM_STATE, stratify=labels,
@@ -69,13 +61,6 @@ class SarcasmDataset(Dataset):
 
 
 def make_collate(tokenizer, max_length, use_context=True):
-    """Tokenizuje par (komentar, roditeljski komentar) po batch-u.
-
-    Padding se radi do najduzeg primera u batch-u, a ne do 512 za celu bazu,
-    sto stedi mnogo memorije i vremena. Ako je par predugacak, skracuje se
-    duzi deo, a to je skoro uvek roditeljski komentar.
-    Sa use_context=False model vidi samo komentar (za poredjenje sa kontekstom).
-    """
 
     def collate(batch):
         comments, parents, labels = zip(*batch)
